@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steamboat Electric LLC | Casper, Wyoming Electrician</title>
+  <meta name="description" content="Steamboat Electric LLC is Casper's trusted 5-star electrician for commercial and residential electrical services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg-soft: #111111;
+      --bg-card: #171717;
+      --steel: #6e7378;
+      --steel-light: #9ba0a5;
+      --line: #2a2a2a;
+      --accent: #f5c518;
+      --accent-alt: #ffb703;
+      --orange-glow: #ff7b00;
+      --text: #ececec;
+      --text-soft: #c9c9c9;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 0.65rem;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      margin-bottom: 2rem;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: transform 0.35s ease;
+      backdrop-filter: blur(8px);
+      background: rgba(13, 13, 13, 0.72);
+      border-bottom: 1px solid rgba(245, 197, 24, 0.18);
+    }
+
+    .site-header.hidden {
+      transform: translateY(-100%);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo .bolt {
+      color: var(--accent);
+      filter: drop-shadow(0 0 8px rgba(245, 197, 24, 0.7));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.72rem 1.2rem;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-alt));
+      color: #141414;
+      box-shadow: 0 10px 24px rgba(245, 197, 24, 0.25);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      box-shadow: 0 16px 36px rgba(245, 197, 24, 0.36);
+    }
+
+    .btn-secondary {
+      border-color: rgba(245, 197, 24, 0.52);
+      background: rgba(17, 17, 17, 0.72);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.3), 0 0 22px rgba(255, 123, 0, 0.2);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 78% 16%, rgba(255, 123, 0, 0.2), transparent 38%),
+        linear-gradient(155deg, rgba(13, 13, 13, 0.95), rgba(17, 17, 17, 0.92)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0) 2px 11px);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f5c518' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M20 20h40v40h40v40h40'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23f5c518' fill-opacity='0.25'/%3E%3Ccircle cx='60' cy='60' r='3' fill='%23f5c518' fill-opacity='0.25'/%3E%3Ccircle cx='100' cy='100' r='3' fill='%23f5c518' fill-opacity='0.25'/%3E%3Ccircle cx='140' cy='140' r='3' fill='%23f5c518' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.26;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -100px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(255, 183, 3, 0.2), rgba(255, 123, 0, 0));
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: -1;
+      animation: pulseGlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.9); opacity: 0.65; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 6rem 0 4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.85rem, 8vw, 5.8rem);
+      margin-bottom: 0.9rem;
+      max-width: 14ch;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+      color: var(--text-soft);
+      max-width: 54ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid rgba(245, 197, 24, 0.45);
+      background: rgba(17, 17, 17, 0.68);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .bolt-wrap {
+      justify-self: center;
+      width: min(360px, 100%);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 24, 0.12), rgba(0, 0, 0, 0) 68%);
+      position: relative;
+    }
+
+    .bolt-wrap svg {
+      width: min(250px, 70%);
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(245, 197, 24, 0.65)) drop-shadow(0 0 24px rgba(255, 123, 0, 0.45));
+      animation: lightning 2.3s ease-in-out infinite;
+    }
+
+    @keyframes lightning {
+      0%, 100% { opacity: 0.8; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .angled-top::before,
+    .angled-bottom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 72px;
+      background: var(--bg-soft);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .angled-top::before {
+      top: -1px;
+      clip-path: polygon(0 0, 100% 24%, 100% 100%, 0 100%);
+    }
+
+    .angled-bottom::after {
+      bottom: -1px;
+      clip-path: polygon(0 0, 100% 0, 100% 76%, 0 100%);
+    }
+
+    .services {
+      background: linear-gradient(180deg, var(--bg-soft), #101010);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .service-card {
+      background: linear-gradient(180deg, #171717, #141414);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-6px);
+      border-color: rgba(245, 197, 24, 0.9);
+      box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.25), 0 0 20px rgba(255, 123, 0, 0.2), 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-icon {
+      font-size: 1.2rem;
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+      color: #1a1a1a;
+      background: linear-gradient(140deg, var(--accent), var(--accent-alt));
+    }
+
+    .service-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+      color: #f3f3f3;
+      text-transform: none;
+      font-family: "DM Sans", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--steel-light);
+    }
+
+    .why-us {
+      background: #131313;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stat {
+      background: #181818;
+      border: 1px solid #2b2b2b;
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .about-copy {
+      max-width: 74ch;
+      color: #d7d7d7;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .reviews {
+      background: #101010;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .review-card {
+      background: linear-gradient(180deg, #181818, #151515);
+      border: 1px solid #292929;
+      border-radius: 14px;
+      padding: 1rem 1rem 1.05rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .review-card::before {
+      content: "“";
+      position: absolute;
+      top: -0.55rem;
+      left: 0.7rem;
+      font-size: 3rem;
+      color: rgba(245, 197, 24, 0.26);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .reviewer {
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .review-meta {
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    .review-card p {
+      margin: 0;
+      color: #d4d4d4;
+    }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.58rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 197, 24, 0.45);
+      background: rgba(245, 197, 24, 0.08);
+      color: #f4d56a;
+      font-weight: 700;
+    }
+
+    .google-badge:hover,
+    .google-badge:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(245, 197, 24, 0.25);
+      outline: none;
+    }
+
+    .contact {
+      background: var(--bg-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: #191919;
+      border: 1px solid #2e2e2e;
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .contact-card p {
+      margin: 0 0 0.62rem;
+      color: var(--text-soft);
+    }
+
+    .contact-card strong {
+      color: #f3f3f3;
+    }
+
+    .phone-link {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .contact iframe {
+      border: 0;
+      width: 100%;
+      min-height: 340px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      filter: grayscale(0.35) contrast(1.1);
+    }
+
+    .footer-cta {
+      margin-top: 1rem;
+      display: inline-flex;
+      font-size: clamp(1.12rem, 3vw, 1.35rem);
+      font-family: "Barlow Condensed", sans-serif;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      border-top: 1px solid rgba(245, 197, 24, 0.2);
+      padding: 1rem;
+      text-align: center;
+      background: #0c0c0c;
+      color: #a9a9a9;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bolt-wrap {
+        order: -1;
+        margin-top: 2.4rem;
+      }
+
+      .services-grid,
+      .review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section {
+        padding: 4.2rem 0;
+      }
+
+      .services-grid,
+      .stats,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="Steamboat Electric home">
+        <span class="bolt">⚡</span>
+        <span><span class="accent">STEAMBOAT</span> ELECTRIC</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn btn-primary" aria-label="Get a quote by contacting Steamboat Electric">Get a Quote</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="reveal" style="--delay: 80ms;">Casper's Most Trusted Electricians</h1>
+          <p class="reveal" style="--delay: 170ms;">Fast, professional electrical services for homes and businesses. Licensed. Reliable. 5-Star rated.</p>
+          <div class="hero-actions reveal" style="--delay: 250ms;">
+            <a href="tel:3072770841" class="btn btn-primary" aria-label="Call Steamboat Electric now at 307-277-0841">Call Now</a>
+            <a href="#services" class="btn btn-secondary" aria-label="Jump to our electrical services">Our Services</a>
+          </div>
+          <p class="rating-badge reveal" style="--delay: 330ms;" aria-label="Google rating 5.0 from 31 reviews">⭐ 5.0 · 31 Reviews</p>
+        </div>
+
+        <div class="bolt-wrap reveal" style="--delay: 220ms;" aria-hidden="true">
+          <svg viewBox="0 0 210 260" role="img" aria-label="Electric bolt decorative icon">
+            <path d="M120 10L55 130h50l-15 115 70-133h-47L120 10z" fill="url(#boltGrad)" stroke="#ffe28a" stroke-width="2"/>
+            <defs>
+              <linearGradient id="boltGrad" x1="0" x2="1">
+                <stop offset="0%" stop-color="#f5c518"/>
+                <stop offset="100%" stop-color="#ff7b00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services angled-top" id="services">
+      <div class="container">
+        <h2 class="section-title reveal">What We Do</h2>
+        <div class="services-grid">
+          <article class="service-card reveal" style="--delay: 60ms;">
+            <span class="service-icon">🔌</span>
+            <h3>Outlet Installation &amp; Repair</h3>
+            <p>Safe, code-compliant outlet upgrades and troubleshooting.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 100ms;">
+            <span class="service-icon">💡</span>
+            <h3>Light Fixture Installation</h3>
+            <p>Modern lighting installs with clean, professional finish work.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 140ms;">
+            <span class="service-icon">⚙️</span>
+            <h3>Panel Upgrades &amp; Breaker Work</h3>
+            <p>Reliable panel service to support today's electrical demands.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 180ms;">
+            <span class="service-icon">🏗️</span>
+            <h3>New Construction Wiring</h3>
+            <p>End-to-end wiring solutions for new residential builds.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 220ms;">
+            <span class="service-icon">🏢</span>
+            <h3>Commercial Electrical</h3>
+            <p>Efficient, dependable service for offices and facilities.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 260ms;">
+            <span class="service-icon">❄️</span>
+            <h3>Air Conditioning Electrical</h3>
+            <p>Dedicated circuits and electrical support for AC systems.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 300ms;">
+            <span class="service-icon">🚨</span>
+            <h3>Emergency Electrical Services</h3>
+            <p>Fast-response diagnostics and urgent repair when needed.</p>
+          </article>
+          <article class="service-card reveal" style="--delay: 340ms;">
+            <span class="service-icon">🏠</span>
+            <h3>Smart Home &amp; Lighting Setup</h3>
+            <p>Connected controls and smart lighting tuned to your space.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-us angled-top angled-bottom">
+      <div class="container">
+        <h2 class="section-title reveal">Why Choose Us</h2>
+        <div class="stats">
+          <article class="stat reveal" style="--delay: 80ms;">
+            <strong>31</strong>
+            <span>Reviews</span>
+          </article>
+          <article class="stat reveal" style="--delay: 140ms;">
+            <strong>5.0</strong>
+            <span>Stars</span>
+          </article>
+          <article class="stat reveal" style="--delay: 200ms;">
+            <strong>Fast</strong>
+            <span>Response</span>
+          </article>
+        </div>
+        <p class="about-copy reveal" style="--delay: 250ms;">Steamboat Electric is known across Casper for friendly, professional service and quick turnaround. Austin, Aaron, and the crew show up on time, explain the work clearly, and leave every home or job site better than they found it.</p>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <h2 class="section-title reveal">What Our Customers Say</h2>
+        <div class="review-grid">
+          <article class="review-card reveal" style="--delay: 80ms;">
+            <p class="reviewer">Richard Formby</p>
+            <p class="review-meta">⭐⭐⭐⭐⭐ · 3 months ago</p>
+            <p>Called and talked with Austin and got my appointment set up. Was fast and easy. On Thursday, Aaron and his partner showed up promptly and got my outlet up and running. Very courteous and showed me what happened.</p>
+          </article>
+          <article class="review-card reveal" style="--delay: 140ms;">
+            <p class="reviewer">Laramie Ulam <span style="color:#9ea3a8;">(Local Guide · 16 reviews)</span></p>
+            <p class="review-meta">⭐⭐⭐⭐⭐ · 1 month ago</p>
+            <p>Aaron did an excellent job installing our new light fixtures. Would definitely recommend.</p>
+          </article>
+          <article class="review-card reveal" style="--delay: 200ms;">
+            <p class="reviewer">Scott Padilla <span style="color:#9ea3a8;">(Local Guide · 24 reviews)</span></p>
+            <p class="review-meta">⭐⭐⭐⭐⭐ · 2 months ago</p>
+            <p>Steamboat Electric does a great professional job. The guys are very efficient. Austin and his team are a great choice.</p>
+          </article>
+        </div>
+        <a class="google-badge reveal" style="--delay: 230ms;" href="https://www.google.com/search?q=Steamboat+Electric+LLC+Casper+WY" target="_blank" rel="noopener noreferrer" aria-label="View Steamboat Electric Google reviews">
+          5.0 ⭐ on Google · 31 Reviews
+        </a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Contact Steamboat Electric</h2>
+        <div class="contact-grid">
+          <article class="contact-card reveal" style="--delay: 80ms;">
+            <p><strong>Address:</strong> 2202 Thorndike Ave, Casper, WY 82601</p>
+            <p><strong>Phone:</strong> <a class="phone-link" href="tel:3072770841" aria-label="Call 307-277-0841">(307) 277-0841</a></p>
+            <p><strong>Hours:</strong> Monday-Friday, closes 4 PM</p>
+            <p><strong>Category:</strong> Licensed Electrician · Commercial &amp; Residential</p>
+            <a class="btn btn-primary footer-cta" href="tel:3072770841" aria-label="Ready to get started call 307-277-0841">
+              Ready to Get Started? Call (307) 277-0841
+            </a>
+          </article>
+          <div class="reveal" style="--delay: 140ms;">
+            <iframe
+              title="Map to Steamboat Electric LLC in Casper Wyoming"
+              src="https://maps.google.com/maps?q=2202+Thorndike+Ave,+Casper,+WY+82601&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Steamboat Electric LLC · Casper, Wyoming
+  </footer>
+
+  <script>
+    (function () {
+      const header = document.querySelector(".site-header");
+      let lastScroll = window.scrollY;
+      let ticking = false;
+
+      function updateHeader() {
+        const current = window.scrollY;
+        if (current > lastScroll && current > 110) {
+          header.classList.add("hidden");
+        } else {
+          header.classList.remove("hidden");
+        }
+        lastScroll = current;
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      const items = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      items.forEach(function (item) {
+        observer.observe(item);
+      });
+    })();
+  </script>
+</body>
+</html>
